@@ -2,111 +2,53 @@
   <img src="assets/PlaceAuth-Press-Kit/png/horizontal/placeauth-horizontal-lowercase-paper-transparent-600x167-crop.png" alt="PlaceAuth Foundation" width="500">
 </p>
 
-<p align="center">
-  <strong>Open infrastructure for interoperability between autonomous systems and physical environments.</strong>
-</p>
+# A common language for machines and places
 
-<p align="center">
-  <a href="https://placeauth.org/"><img src="https://img.shields.io/badge/Website-PlaceAuth.org-1f3b4d" alt="Website"></a>
-  <a href="https://github.com/placeauth/spatial-policy-protocol/blob/main/docs/whitepaper.md"><img src="https://img.shields.io/badge/Whitepaper-From%20Permission%20to%20Admission-4b5563" alt="Whitepaper"></a>
-  <a href="https://github.com/placeauth/spatial-policy-protocol/releases/tag/v0.3.0-experimental-preview"><img src="https://img.shields.io/badge/Project%20Release-v0.3.0%20Experimental%20Preview-6b7280" alt="Project Release v0.3.0 Experimental Preview"></a>
-  <a href="https://github.com/placeauth/spatial-policy-protocol/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-0f766e" alt="Apache 2.0"></a>
-</p>
+**PlaceAuth Foundation, Inc.** is a Florida nonprofit corporation that stewards the open-source PlaceAuth project and the **Spatial Policy Protocol (SPP)**. We develop the protocol, publish reference software and support independent research into how autonomous systems interpret local rules.
 
----
+[Foundation website](https://placeauth.org/) · [SPP 0.1](https://github.com/placeauth/spatial-policy-protocol) · [v0.3.0 Experimental Preview](https://github.com/placeauth/spatial-policy-protocol/blob/main/docs/releases/SPP-0.3.0-experimental-preview.md) · [Apache 2.0](https://github.com/placeauth/spatial-policy-protocol/blob/main/LICENSE)
 
-## PlaceAuth Foundation
+## How SPP works
 
-**PlaceAuth Foundation, Inc.** is a Florida nonprofit corporation established to steward **PlaceAuth** and the **Spatial Policy Protocol (SPP)**.
+A delivery robot can navigate a corridor. How does it know which speed limit applies there, and what happens when the rule changes?
 
-The Foundation supports open protocol development, interoperability research, reference implementations, security and conformance work, technical education, public peer review, and long-term governance of the PlaceAuth ecosystem.
+1. **The place defines the rules.** A facility publishes requirements for a location, such as a corridor speed limit.
+2. **The system provides evidence.** An evaluator checks whether the robot can meet those requirements.
+3. **The evaluator produces an operating profile.** The profile records whether the robot may operate in that context and under which restrictions. A policy change can trigger revalidation.
 
-- **PlaceAuth** is the project and public technical initiative.
-- **Spatial Policy Protocol (SPP)** is the interoperability protocol.
-- **PlaceAuth Foundation, Inc.** is the legal stewardship organization.
+The protocol describes the decision. The integrating system is responsible for applying it.
 
-PlaceAuth is an independent project. Experimental integrations or research involving Open-RMF, ROS 2, Nav2, or other external technologies do not imply affiliation with, endorsement by, or adoption by those projects or organizations.
+## Explore the projects
 
-Formation as a Florida nonprofit corporation does not itself constitute federal recognition as a tax-exempt organization.
+| If you want to… | Start here |
+| --- | --- |
+| Understand the design | [From Permission to Admission](https://github.com/placeauth/spatial-policy-protocol/blob/main/docs/whitepaper.md) |
+| Implement SPP or run the reference software | [Specification, schemas and examples](https://github.com/placeauth/spatial-policy-protocol) |
+| Compare an independent implementation against shared test cases | [SPP Conformance Toolkit](https://github.com/placeauth/spp-conformance-toolkit) |
+| Discuss a research question | [SPP Research Working Group](https://github.com/placeauth/spp-research) |
 
-## Spatial Policy Protocol
+## Research and independent review
 
-PlaceAuth develops the **Spatial Policy Protocol (SPP)**: an experimental, vendor-neutral interoperability layer for place-defined operating requirements, autonomous-system conformance, and evidence-backed operating profiles.
+The [research agenda](https://github.com/placeauth/spp-research/blob/main/RESEARCH-AGENDA.md) asks where independent implementations disagree and what happens when authorization changes during a task. Research scoping is open. Acceptance of original contributions is [on hold pending independent review arrangements and required checks](https://github.com/placeauth/spp-research/blob/main/ACTIVATION.md).
 
-> **The place defines the requirements.**  
-> **The machine demonstrates conformance.**  
-> **SPP establishes the operating profile.**
+For protocol feedback, use the [technical peer-review guide](https://github.com/placeauth/spatial-policy-protocol/blob/main/docs/review/README.md). A reproducible example, the result you expected and the result you observed are especially useful.
 
-```text
-PLACE REQUIREMENTS
-        →
-CONFORMANCE PLAN
-        →
-EVIDENCE
-        →
-ADMISSION PROFILE
-        →
-PHYSICAL OPERATION
-```
+## What we have tested
 
-## Current release
+- **ROS 2 / Nav2** — An operating profile changed a running navigation task’s speed limit from 1.0 to 0.5 m/s under one active goal.
+- **Open-RMF** — A stationary test robot offered a delivery bid when admitted and withheld it when denied. The test did not exercise physical dispatch or degraded operation.
+- **Facility access** — A reference adapter rejected invalid, stale and wrong-place profiles in software. Physical doors and vendor systems were outside the test.
 
-**[v0.3.0 Experimental Preview](https://github.com/placeauth/spatial-policy-protocol/releases/tag/v0.3.0-experimental-preview)** is the current public project and reference-implementation release.
+See the [reference implementation and validation evidence](https://github.com/placeauth/spatial-policy-protocol). SPP 0.1 is experimental and pre-standardization. These results establish neither production safety nor certification. Testing with external projects implies no affiliation, endorsement or adoption.
 
-- Reference implementation: **0.3.0**
-- Normative protocol specification: **SPP 0.1**
-- Place Package: **0.1** · Explain trace: **0.1**
-- Dependency-free reference suite: **255 passed, 5 skipped**
+## Governance and independence
 
-SPP remains experimental and pre-standardization. It is not an industry standard or a production safety platform.
+The Board of Directors oversees the Foundation. See the [Board and officer roster](https://github.com/placeauth/governance/blob/main/BOARD.md) and [governance framework](https://github.com/placeauth/governance). Corporate appointments confer no maintainer, reviewer or working group role. Research findings do not change the specification. Normative changes follow the [SPP change process](https://github.com/placeauth/spatial-policy-protocol/blob/main/docs/governance/spp-change-process.md), including independent technical review and explicit Foundation approval. Conflict disclosure and recusal requirements remain in effect.
 
-## What it includes
-
-- place-defined operating requirements
-- evidence-based admission, sufficiency assessment, and admission-time revalidation
-- signed evidence issuers and signed place-policy authorities with distinct local Ed25519 trust roles
-- versioned requirement vocabulary, canonical units, hardened Place Package 0.1, and deterministic provider contracts
-- selective requalification and `VALID` / `REVALIDATE` / `REQUALIFY` / `INVALID` profile lifecycle assessment
-- embodiment-specific conformance mapping and independent implementation guidance
-- schema-defined deterministic decision traces with `spp-explain`
-- ROS 2/Nav2 runtime validation and live Open-RMF task-eligibility validation
-- a bounded facility-side access-control decision boundary
-
-## Concrete validation
-
-**Nav2 runtime behavior.** SPP demonstrated an evidence-backed operating profile changing navigation speed behavior of a running Nav2 robot from **1.0 m/s → 0.5 m/s** under one active `FollowPath` goal. The bounded validation exercised ROS 2 Humble, `nav2_msgs/msg/SpeedLimit`, Nav2 `ControllerServer`, and stock Regulated Pure Pursuit. It is not a physical safety, stopping, or certification claim.
-
-**Open-RMF runtime task gating.** SPP task eligibility was validated through a live ROS 2 Humble `FleetUpdateHandle.consider_delivery_requests` path using RMF fleet adapter Python 2.1.8, a real `Adapter`, a real `FleetUpdateHandle`, one stationary registered test robot, and real delivery bids. `ADMITTED` produced a bid proposal; `DENIED` produced no proposal with `admission_denied`; `DEGRADED` was not runtime-tested. This is not a physical dispatch, traffic-negotiation, fleet-wide, or motion claim.
-
-**Facility-side decision boundary.** A generic reference adapter maps an `AdmissionProfile` to an exact-place access decision: matching-place `ADMITTED` may grant, `DEGRADED` grants only when every restriction is explicitly accepted, and denied, wrong-place, stale, revoked, or invalid profiles fail closed. It does not validate physical doors, BACnet, MQTT, vendor systems, or physical security.
-
-## Explore
-
-| Resource | Link |
-|---|---|
-| Spatial Policy Protocol | [github.com/placeauth/spatial-policy-protocol](https://github.com/placeauth/spatial-policy-protocol) |
-| Current project release | [v0.3.0 Experimental Preview](https://github.com/placeauth/spatial-policy-protocol/releases/tag/v0.3.0-experimental-preview) |
-| Whitepaper | [From Permission to Admission](https://github.com/placeauth/spatial-policy-protocol/blob/main/docs/whitepaper.md) |
-| Technical Peer Review | [Review PlaceAuth / SPP](https://github.com/placeauth/spatial-policy-protocol/blob/main/docs/review/README.md) |
-| Website | [placeauth.org](https://placeauth.org/) |
-
-## Technical feedback
-
-Critical technical feedback on protocol design, deployment assumptions, trust boundaries, interoperability, security, and overlapping systems is welcome through the [technical peer-review entry point](https://github.com/placeauth/spatial-policy-protocol/blob/main/docs/review/README.md).
+[PlaceAuth Technologies, Inc.](https://placeauth.com/) is a separate commercial company. The Foundation stewards the open protocol independently.
 
 ## Contact
 
-**General inquiries**  
-hello@placeauth.org
+[General inquiries](mailto:hello@placeauth.org) · [Standards and interoperability](mailto:standards@placeauth.org) · [Security reports](mailto:security@placeauth.org)
 
-**Standards & interoperability**  
-standards@placeauth.org
-
-**Security**  
-security@placeauth.org
-
----
-
-<p align="center">
-  <sub>Certain technologies described by PlaceAuth are patent pending.</sub>
-</p>
+<sub>Florida nonprofit incorporation alone does not establish federal tax-exempt status. Certain technologies described by PlaceAuth are patent pending.</sub>
